@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kira | فاحص روابط الملفات</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7fc;--surface:#fff;--text:#17233c;--muted:#65728a;--line:#e0e6f0;--accent:#3257d5;--green:#10834e;--red:#c24143;--amber:#a86912;--shadow:0 10px 35px #19315a0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--text);line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;font-weight:750;padding:10px 15px;transition:background .15s,transform .15s}button:active{transform:translateY(1px)}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8299ff;outline-offset:2px}.primary{background:var(--accent);color:white}.primary:hover{background:#2446bd}.secondary{background:#edf1fc;color:#2446b5}.success{background:#e3f5ea;color:#087644}.danger{background:#fdeced;color:#b53739}.muted{background:#f1f3f7;color:#42516e}
+main{width:min(1080px,calc(100% - 24px));margin:28px auto 44px}.top{display:flex;align-items:center;gap:13px;margin:0 0 22px}.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#1c2b50;color:#fff;font-weight:900;font-size:24px;letter-spacing:-2px;box-shadow:var(--shadow)}h1{font-size:clamp(23px,4.5vw,34px);letter-spacing:-.8px;margin:0}p{margin:0;color:var(--muted);font-size:14px}.tag{margin-inline-start:auto;background:#e7edff;color:#3856bf;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:800;white-space:nowrap}.panel{background:var(--surface);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:19px;margin-bottom:14px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}h2{font-size:18px;margin:0}textarea{width:100%;min-height:184px;resize:vertical;background:#f9fbff;color:var(--text);padding:13px;border:1px solid var(--line);border-radius:11px;direction:ltr;text-align:left;line-height:1.65;overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:13px}textarea::placeholder{color:#8b97ac}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}.toolbar .push{margin-inline-start:auto}.small{font-size:12px;color:var(--muted)}.settings{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:13px}.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:130px}.field label{font-size:12px;font-weight:750;color:#536079}input,select{width:100%;padding:9px 10px;border:1px solid var(--line);background:white;border-radius:9px;color:var(--text);min-width:0}.ltr{direction:ltr;text-align:left}details{margin-top:13px;border-top:1px solid var(--line);padding-top:11px}summary{cursor:pointer;color:var(--accent);font-weight:750;font-size:13px}.notice{padding:10px 12px;border-radius:9px;background:#fff8e7;color:#79591e;font-size:12px;line-height:1.7;margin-top:10px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat{background:white;border:1px solid var(--line);padding:14px;border-radius:14px;box-shadow:var(--shadow)}.stat b{font-size:28px;display:block;line-height:1.2;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--muted)}.stat.good b{color:var(--green)}.stat.bad b{color:var(--red)}.stat.unknown b{color:var(--amber)}.progress{height:8px;overflow:hidden;border-radius:999px;background:#e8edf7;margin:9px 0}.progress .bar{height:100%;width:0;background:linear-gradient(90deg,#4e69e9,#26b983);transition:width .2s}.result-list{display:grid;gap:7px;margin-top:13px}.result{display:grid;grid-template-columns:34px minmax(0,1fr) 118px 110px;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:10px}.result .index{font-size:12px;color:var(--muted);font-weight:800;text-align:center}.result .link{direction:ltr;text-align:left;overflow-wrap:anywhere;font-size:12px;color:#2848ae;font-family:ui-monospace,monospace;margin:0}.result .reason{font-size:11px;color:var(--muted);margin-top:3px}.filesize{font-weight:800;font-variant-numeric:tabular-nums;text-align:center;direction:ltr;font-size:13px}.badge{border-radius:20px;font-size:11px;padding:5px 8px;white-space:nowrap;text-align:center;font-weight:800;background:#f0f3f8;color:#69758c}.badge.good{color:var(--green);background:#e1f5e9}.badge.bad{color:var(--red);background:#fce8e9}.badge.unknown{color:var(--amber);background:#fff1d7}.badge.running{color:var(--accent);background:#e8edff}.empty{padding:30px;text-align:center;color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:12px}.output{display:none}.output.active{display:block}.output textarea{min-height:150px}.footer{text-align:center;color:#8994a9;font-size:11px;margin-top:18px}.screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:600px){main{margin-top:16px}.panel{padding:13px;border-radius:14px}.tag{display:none}.stats{gap:6px}.stat{padding:10px 7px}.stat b{font-size:22px}.stat span{font-size:11px}.result{grid-template-columns:25px minmax(0,1fr) 90px;gap:6px}.result .badge{grid-column:3;grid-row:1}.result .filesize{grid-column:3;grid-row:2}.result .info{grid-column:2;grid-row:1/3}.result .index{grid-row:1/3}.toolbar .push{margin-inline-start:0}.toolbar button{flex:1;font-size:12px;padding:10px 8px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="logo">K.</div><div><h1>فاحص روابط التحميل</h1><p>افحص الملفات، اعرف أحجامها، واستخرج الروابط الصالحة فقط.</p></div><div class="tag">KIRA • LINK CHECKER</div></header>
+<section class="panel">
+<div class="section-title"><h2>الروابط المراد فحصها</h2><span id="inputCount" class="small">0 رابط</span></div>
+<textarea id="links" placeholder="https://example.com/file1.ipa&#10;https://example.com/file2.zip&#10;https://example.com/file3.ipa" spellcheck="false" aria-label="روابط التحميل"></textarea>
+<div class="toolbar"><button id="start" class="primary">بدء الفحص</button><button id="stop" class="danger" disabled>إيقاف</button><button id="paste" class="secondary">لصق</button><button id="clear" class="muted">مسح</button><button id="import" class="muted push">استيراد TXT</button><input id="file" type="file" accept=".txt,.csv,text/plain" hidden></div>
+<div class="settings">
+<div class="field"><label for="mode">طريقة الفحص</label><select id="mode"><option value="direct">مباشر من المتصفح</option><option value="worker">عبر Worker</option><option value="auto">تلقائي (مباشر ثم Worker)</option></select></div>
+<div class="field"><label for="parallel">عدد الفحوصات المتزامنة</label><select id="parallel"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></div>
+<div class="field"><label for="timeout">مهلة الرابط</label><select id="timeout"><option value="8">8 ثوانٍ</option><option value="15" selected>15 ثانية</option><option value="30">30 ثانية</option></select></div>
+</div>
+<details id="workerDetails"><summary>إعدادات Worker (اختياري — لحل مشكلة CORS)</summary>
+<div class="settings"><div class="field" style="flex:2"><label for="worker">عنوان Worker الخاص بك</label><input id="worker" type="url" class="ltr" placeholder="https://checker.example.workers.dev"></div><div class="field"><label for="token">رمز الحماية</label><input id="token" class="ltr" type="password" autocomplete="off" placeholder="رمز خاص"></div></div>
+<div class="toolbar"><button id="workerCode" class="secondary">نسخ كود Worker</button><button id="workerDownload" class="secondary">تحميل worker.js</button><button id="saveSettings" class="muted">حفظ الإعدادات</button></div>
+<div class="notice">إذا ظهرت نتائج «غير محسوم» بسبب CORS: أنشئ Worker جديداً، والصق فيه الكود المُولّد هنا ثم انشره. ضع عنوانه أعلاه واختَر وضع Worker. الرمز الموجود في الكود يجب أن يطابق الرمز في هذه الصفحة. لا تنشر رمز الحماية للآخرين.</div></details>
+<div id="status" class="notice" role="status">الفحص يطلب بداية الملف فقط ويوقف قراءة الاستجابة دون تنزيله كاملاً. إذا منع الموقع الفحص المباشر، لن يُعتبر الرابط تالفاً تلقائياً.</div>
+</section>
+<section class="stats" aria-label="إحصائيات الفحص">
+<div class="stat"><b id="total">0</b><span>إجمالي الروابط</span></div><div class="stat good"><b id="good">0</b><span>صالح</span></div><div class="stat bad"><b id="bad">0</b><span>غير صالح</span></div><div class="stat unknown"><b id="unknown">0</b><span>غير محسوم</span></div>
+</section>
+<section class="panel">
+<div class="section-title"><h2>نتائج الفحص</h2><span id="done" class="small">0 / 0</span></div>
+<div class="progress" role="progressbar" aria-label="تقدم الفحص" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar" id="bar"></div></div>
+<div class="toolbar"><button id="filter" class="success" disabled>فرز الروابط الصالحة</button><button id="retry" class="secondary" disabled>إعادة غير المحسومة</button><select id="viewFilter" aria-label="عرض النتائج" style="width:auto;flex:1"><option value="all">كل النتائج</option><option value="good">صالحة</option><option value="bad">غير صالحة</option><option value="unknown">غير محسومة</option></select><select id="sort" aria-label="ترتيب النتائج" style="width:auto;flex:1"><option value="original">ترتيب الإدخال</option><option value="desc">الحجم: الأكبر أولاً</option><option value="asc">الحجم: الأصغر أولاً</option></select></div>
+<div class="result-list" id="results"><div class="empty">ألصق الروابط واضغط بدء الفحص.</div></div>
+</section>
+<section class="panel output" id="outputPanel"><div class="section-title"><h2>الروابط الصالحة فقط</h2><span id="outCount" class="small"></span></div><textarea id="output" readonly aria-label="الروابط الصالحة"></textarea><div class="toolbar"><button class="primary" id="copy">نسخ جميع الروابط</button><button class="secondary" id="download">تحميل TXT</button></div></section>
+<div class="footer">KIRA • يتم عرض الأحجام بوحدات 1024، إن أعلنها الخادم.</div>
+</main>
+<script>
+function prettySize(n) {
+  if (n == null || !Number.isFinite(n)) return 'غير معلن';
+  if (n === 0) return '0 B';
+  const units=['B','KB','MB','GB','TB']; const i=Math.min(4,Math.floor(Math.log(n)/Math.log(1024)));
+  return (n/1024**i).toFixed(i===0?0:2)+' '+units[i];
+}
+function validPublicUrl(raw) {
+  const u=new URL(raw);
+  if(!['https:','http:'].includes(u.protocol)||u.username||u.password) throw Error('رابط HTTP/HTTPS غير صالح');
+  const h=u.hostname.toLowerCase().replace(/\.$/,'');
+  if(!h.includes('.')||/^\d[\d.]*$/.test(h)||h.startsWith('[')||/(^|\.)(localhost|local|internal|lan|home|test|invalid)$/.test(h)) throw Error('يُسمح بعناوين المواقع العامة فقط');
+  if(u.port && !['80','443'].includes(u.port)) throw Error('المنفذ غير مدعوم');
+  return u.href;
+}
+function sizeHeader(res) {
+  const range=res.headers.get('content-range');
+  const match=range&&range.match(/^bytes\s+(?:\d+-\d+|\*)\/(\d+)$/i);
+  if(match) return Number(match[1]);
+  if(res.status===206) return null;
+  const len=res.headers.get('content-length');
+  return len!==null && /^\d+$/.test(len) ? Number(len):null;
+}
+function classify(res, sample, finalUrl) {
+  const code=res.status, type=(res.headers.get('content-type')||'').toLowerCase().split(';')[0].trim();
+  const disp=res.headers.get('content-disposition')||'';
+  let size=sizeHeader(res);
+  const base={http:code,size,type,url:finalUrl};
+  if(code===429||code>=500||[401,403,408,425].includes(code)) return {...base,state:'unknown',reason:'HTTP '+code+' — رفض أو خطأ مؤقت'};
+  if(!res.ok||![200,206].includes(code)) return {...base,state:'bad',reason:'HTTP '+code+' — لا يوجد ملف متاح'};
+  if(size===0||!sample.length) return {...base,state:'bad',reason:'استجابة فارغة'};
+  const str=new TextDecoder().decode(sample).replace(/^\uFEFF/,'').trimStart();
+  const html=/^(?:<!doctype\s+html|<html\b|<head\b|<body\b|<title\b|<script\b|<!--)/i.test(str)||type==='text/html'||type==='application/xhtml+xml';
+  const json=type.includes('json')||/^[{\[]\s*["{[]/.test(str);
+  const errText=/^(?:error\b|not found\b|404\b|403\b|access denied\b|forbidden\b|unauthorized\b|bad gateway\b|file not found\b|no such key\b|link expired\b|invalid (?:link|token)\b|please log in\b|service unavailable\b)/i.test(str);
+  const errJson=json&&/"(?:error|errors|error_message)"\s*:\s*(?:"[^"]+"|\{|\[|true)/i.test(str);
+  const errXml=/^\s*(?:<\?xml[^>]*>\s*)?<Error(?:\s|>)/i.test(str);
+  if(html||errText||errJson||errXml) return {...base,state:'bad',reason:html?'يرجع صفحة HTML وليس ملف تحميل':'يرجع رسالة خطأ وليس ملفاً'};
+  const attachment=/\battachment\b|\bfilename\*?\s*=/i.test(disp);
+  const zip=sample[0]===80&&sample[1]===75&&([3,5,7].includes(sample[2]));
+  const magic=zip||str.startsWith('%PDF-')||sample[0]===0x1f&&sample[1]===0x8b||sample[0]===0x89&&sample[1]===80&&sample[2]===78&&sample[3]===71||sample[0]===255&&sample[1]===216||str.startsWith('GIF8')||str.startsWith('Rar!')||str.startsWith('RIFF')||sample[0]===0x7f&&sample[1]===69;
+  const path=new URL(finalUrl).pathname;
+  const ext=/\.(?:ipa|apk|apks|zip|rar|7z|tar|gz|bz2|xz|pdf|dmg|exe|msi|deb|rpm|bin|iso|img|pkg|mp4|mkv|mov|mp3|wav|flac|ogg|png|jpe?g|webp|gif|svg|docx?|xlsx?|pptx?|csv|txt|json|xml|mobileprovision|p12|epub|wasm|dylib|plist)$/i.test(path);
+  const binaryType=/^(?:image\/|video\/|audio\/|font\/|application\/(?:octet-stream|zip|x-zip-compressed|pdf|vnd\.|x-7z-compressed|x-rar-compressed|gzip|x-gzip|x-tar|x-apple|x-mach-binary|x-msdownload|x-iso9660-image|x-executable|x-dosexec|x-debian-package|x-android-package-archive|x-binary|epub\+zip|wasm))/.test(type);
+  if(attachment||magic||binaryType||(ext&&!json)||type==='text/csv'||(ext&&json&&/\.json$/i.test(path))) return {...base,state:'good',reason:zip?'ملف ZIP / IPA مؤكد من بداية الملف':'ملف تحميل متاح'};
+  if(json||type.startsWith('text/')||type.includes('xml')) return {...base,state:'bad',reason:'استجابة نصية وليست رابط تحميل واضح'};
+  return {...base,state:'unknown',reason:'استجابة غير واضحة — لا يمكن تأكيد أنها ملف'};
+}
+async function readSample(response) {
+  if(!response.body) return new Uint8Array();
+  const reader=response.body.getReader(); const parts=[]; let total=0;
+  try {
+    while(total<4096){
+      const {value,done}=await reader.read();if(done)break;if(!value||!value.length)continue;
+      const part=value.slice(0,4096-total);parts.push(part);total+=part.length;
+    }
+  } finally {reader.cancel().catch(()=>{});}
+  const out=new Uint8Array(total);let at=0;for(const p of parts){out.set(p,at);at+=p.length;}return out;
+}
+async function inspectUrl(raw, signal, doFetch) {
+  let res, finalUrl=raw;
+  try {
+    let pair=await doFetch(raw,'GET',true,signal);
+    res=pair.res;finalUrl=pair.url;
+    if([400,405,416,501].includes(res.status)){
+      res.body?.cancel().catch(()=>{});
+      pair=await doFetch(raw,'GET',false,signal);
+      res=pair.res;finalUrl=pair.url;
+    }
+    if(!res.ok||![200,206].includes(res.status)){
+      const result=classify(res,new Uint8Array(),finalUrl);res.body?.cancel().catch(()=>{});return result;
+    }
+    const sample=await readSample(res);
+    const result=classify(res,sample,finalUrl);
+    if(result.state==='good'&&result.size===null&&!signal.aborted){
+      try{const head=await doFetch(raw,'HEAD',false,signal);if(head.res.ok)result.size=sizeHeader(head.res);head.res.body?.cancel().catch(()=>{});}catch{}
+    }
+    return result;
+  }catch(e){res?.body?.cancel().catch(()=>{});return {state:'unknown',size:null,reason:signal.aborted?'انتهت المهلة أو أُلغي الفحص':'تعذّر الاتصال أو منع الخادم الوصول (CORS)',url:finalUrl};}
+}
+const $=id=>document.getElementById(id);
+let records=[],active=false,globalAbort=null,outputShown=false,renderQueued=false;
+function parseLinks(){return [...new Set(($('links').value.match(/https?:\/\/[^\s<>"']+/gi)||[]).map(s=>s.trim()))];}
+function updateInput(){ $('inputCount').textContent=parseLinks().length+' رابط بدون تكرار'; }
+function getSettings(){return {mode:$('mode').value,worker:$('worker').value.trim(),token:$('token').value.trim(),parallel:Number($('parallel').value),timeout:Number($('timeout').value)*1000};}
+function generateToken(){const b=new Uint8Array(24);crypto.getRandomValues(b);return Array.from(b,n=>n.toString(16).padStart(2,'0')).join('');}
+try{const saved=JSON.parse(localStorage.getItem('kira.link.settings')||'{}');for(const k of ['worker','token','mode','parallel','timeout'])if(saved[k])$(k).value=saved[k];}catch{}
+if(!$('token').value)$('token').value=generateToken();
+function notice(text){$('status').textContent=text;}
+function saveSettings(){try{const o={};for(const k of ['worker','token','mode','parallel','timeout'])o[k]=$(k).value;localStorage.setItem('kira.link.settings',JSON.stringify(o));notice('تم حفظ إعدادات الفحص على هذا الجهاز.');}catch{notice('المتصفح لا يسمح بحفظ الإعدادات محلياً.');}}
+async function copyText(text){try{await navigator.clipboard.writeText(text);}catch{const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('تعذر النسخ');}}
+function saveText(text,name){const blob=new Blob([text],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+function scheduleRender(){if(renderQueued)return;renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;render();});}
+function sortRecords(list){const s=$('sort').value;if(s==='original')return list.slice().sort((a,b)=>a.index-b.index);return list.slice().sort((a,b)=>{if(a.size==null&&b.size==null)return a.index-b.index;if(a.size==null)return 1;if(b.size==null)return -1;return (s==='desc'?b.size-a.size:a.size-b.size)||a.index-b.index;});}
+function render(){
+  const counts={good:0,bad:0,unknown:0};let completed=0;
+  records.forEach(r=>{if(r.state in counts){counts[r.state]++;completed++;}});
+  $('total').textContent=records.length;$('good').textContent=counts.good;$('bad').textContent=counts.bad;$('unknown').textContent=counts.unknown;
+  $('done').textContent=completed+' / '+records.length;
+  const progress=records.length?Math.round(completed/records.length*100):0;$('bar').style.width=progress+'%';$('bar').parentElement.setAttribute('aria-valuenow',progress);
+  $('start').disabled=active;$('stop').disabled=!active;$('clear').disabled=active;$('retry').disabled=active||!counts.unknown;$('filter').disabled=!counts.good;
+  for(const id of ['mode','parallel','timeout','worker','token','import'])$(id).disabled=active;
+  const filter=$('viewFilter').value,list=sortRecords(records.filter(r=>filter==='all'||r.state===filter));
+  const container=$('results');container.replaceChildren();
+  if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent=records.length?'لا توجد نتائج بهذا التصنيف.':'ألصق الروابط واضغط بدء الفحص.';container.append(e);}
+  const frag=document.createDocumentFragment();
+  const names={good:'صالح ✓',bad:'غير صالح',unknown:'غير محسوم',running:'جاري الفحص',pending:'بانتظار الفحص'};
+  for(const r of list){
+    const row=document.createElement('div');row.className='result';
+    const idx=document.createElement('div');idx.className='index';idx.textContent=r.index+1;
+    const info=document.createElement('div');info.className='info';const l=document.createElement('div');l.className='link';l.textContent=r.original;
+    const reason=document.createElement('div');reason.className='reason';reason.textContent=(r.reason||'')+(r.via?' • '+r.via:'');info.append(l,reason);
+    const size=document.createElement('div');size.className='filesize';size.textContent=r.state==='good'?prettySize(r.size):'—';
+    const badge=document.createElement('span');badge.className='badge '+r.state;badge.textContent=names[r.state];
+    row.append(idx,info,size,badge);frag.append(row);
+  }
+  container.append(frag);
+  if(outputShown){const good=sortRecords(records.filter(r=>r.state==='good'));$('output').value=good.map(r=>r.original).join('\n');$('outCount').textContent=good.length+' رابط صالح';}
+}
+async function directFetch(url,method,range,signal){const res=await fetch(url,{method,headers:range?{Range:'bytes=0-4095'}:{},redirect:'follow',cache:'no-store',credentials:'omit',signal});return {res,url:res.url||url};}
+async function workerCheck(url,settings,signal){try{
+  const endpoint=new URL(settings.worker);if(endpoint.protocol!=='https:'&&endpoint.protocol!=='http:')throw Error();
+  const response=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,token:settings.token,timeout:settings.timeout}),signal,credentials:'omit'});
+  if(!response.ok)return {state:'unknown',size:null,reason:'Worker HTTP '+response.status+' — تحقق من الرابط والرمز'};
+  const r=await response.json();if(!['good','bad','unknown'].includes(r.state))throw Error();return r;
+}catch(e){return {state:'unknown',size:null,reason:signal.aborted?'انتهت المهلة أو أُلغي الفحص':'تعذر الوصول إلى Worker'};}}
+async function withTimeout(fn,ms,root){const c=new AbortController();const abort=()=>c.abort();if(root.aborted)c.abort();else root.addEventListener('abort',abort,{once:true});const timer=setTimeout(()=>c.abort(),ms);try{return await fn(c.signal);}finally{clearTimeout(timer);root.removeEventListener('abort',abort);}}
+async function check(r,settings,root){
+  try{new URL(r.original);}catch{return {state:'bad',reason:'رابط غير صالح',size:null};}
+  if(settings.mode==='worker')return {...await withTimeout(s=>workerCheck(r.original,settings,s),settings.timeout+1500,root),via:'Worker'};
+  const first=await withTimeout(s=>inspectUrl(r.original,s,directFetch),settings.timeout,root);
+  if(settings.mode==='auto'&&first.state==='unknown'&&!root.aborted&&settings.worker&&settings.token)return {...await withTimeout(s=>workerCheck(r.original,settings,s),settings.timeout+1500,root),via:'Worker'};
+  return {...first,via:'مباشر'};
+}
+async function run(retry=false){
+  if(active)return;const settings=getSettings();
+  if(settings.mode!=='direct'&&(!settings.worker||!settings.token)){ $('workerDetails').open=true;notice('ضع رابط Worker ورمز الحماية أولاً أو اختر الفحص المباشر.');return;}
+  if(!retry){const urls=parseLinks();if(!urls.length){notice('أدخل رابط تحميل واحداً على الأقل.');return;}records=urls.map((original,index)=>({original,index,state:'pending',size:null}));outputShown=false;$('outputPanel').classList.remove('active');$('viewFilter').value='all';}
+  else records.filter(r=>r.state==='unknown').forEach(r=>{r.state='pending';r.reason='';r.size=null;});
+  const queue=records.filter(r=>r.state==='pending');if(!queue.length)return;
+  active=true;globalAbort=new AbortController();const root=globalAbort.signal;notice('جاري فحص الروابط بالتوازي…');render();let i=0;
+  async function lane(){while(!root.aborted){const r=queue[i++];if(!r)return;r.state='running';scheduleRender();try{Object.assign(r,await check(r,settings,root));}catch{r.state='unknown';r.reason='تعذر إكمال الفحص';}scheduleRender();}}
+  await Promise.all(Array.from({length:Math.min(settings.parallel,queue.length)},lane));
+  if(root.aborted)records.filter(r=>['pending','running'].includes(r.state)).forEach(r=>Object.assign(r,{state:'unknown',size:null,reason:'أُلغي الفحص'}));
+  active=false;globalAbort=null;render();
+  notice(root.aborted?'تم إيقاف الفحص. تستطيع فرز الروابط التي تأكدت صلاحيتها.':'انتهى الفحص. اضغط «فرز الروابط الصالحة» للحصول على قائمة نظيفة للنسخ.');
+}
+function workerSource(){
+  if(!$('token').value.trim())$('token').value=generateToken();
+  const token=JSON.stringify($('token').value.trim());
+  return [`// Kira Link Checker — private metadata-only endpoint
+const SECRET = ${token};
+const CORS = {'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Cache-Control':'no-store'};
+function respond(obj,status=200){return new Response(JSON.stringify(obj),{status,headers:{...CORS,'Content-Type':'application/json; charset=utf-8'}});}
+`,validPublicUrl.toString(),sizeHeader.toString(),classify.toString(),readSample.toString(),inspectUrl.toString(),`
+async function safeFetch(raw,method,range,signal){
+  let url=validPublicUrl(raw);
+  for(let i=0;i<9;i++){
+    const res=await fetch(url,{method,headers:range?{Range:'bytes=0-4095','Accept-Encoding':'identity'}:{'Accept-Encoding':'identity'},redirect:'manual',signal});
+    if([301,302,303,307,308].includes(res.status)){
+      const loc=res.headers.get('location');res.body?.cancel().catch(()=>{});
+      if(!loc)throw Error('redirect');
+      url=validPublicUrl(new URL(loc,url).href);continue;
+    }
+    return {res,url};
+  }
+  throw Error('too many redirects');
+}
+export default {
+  async fetch(request){
+    if(request.method==='OPTIONS')return new Response(null,{status:204,headers:CORS});
+    if(request.method!=='POST')return respond({error:'POST only'},405);
+    try{
+      const contentLength=Number(request.headers.get('content-length')||0);
+      if(contentLength>16000)return respond({error:'Request too large'},413);
+      const text=await request.text();if(text.length>16000)return respond({error:'Request too large'},413);
+      const data=JSON.parse(text);
+      if(typeof data.token!=='string'||data.token!==SECRET)return respond({error:'Unauthorized'},401);
+      if(typeof data.url!=='string'||data.url.length>8192)return respond({error:'Invalid URL'},400);
+      try{validPublicUrl(data.url);}catch{return respond({state:'bad',size:null,reason:'رابط عام غير صالح أو غير مدعوم'});}
+      const c=new AbortController();const timer=setTimeout(()=>c.abort(),Math.min(30000,Math.max(3000,Number(data.timeout)||15000)));
+      try{return respond(await inspectUrl(data.url,c.signal,safeFetch));}finally{clearTimeout(timer);}
+    }catch{return respond({error:'Invalid request'},400);}
+  }
+};
+`].join('\n\n');
+}
+$('links').addEventListener('input',updateInput);
+$('start').onclick=()=>run();$('retry').onclick=()=>run(true);$('stop').onclick=()=>globalAbort?.abort();
+$('clear').onclick=()=>{if(active)return;$('links').value='';records=[];outputShown=false;$('outputPanel').classList.remove('active');updateInput();render();notice('تم مسح القائمة.');};
+$('paste').onclick=async()=>{try{const t=await navigator.clipboard.readText();$('links').value+=($('links').value?'\n':'')+t;updateInput();}catch{ $('links').focus();notice('اضغط مطولاً داخل المربع واختر لصق، أو استخدم Ctrl+V.');}};
+$('import').onclick=()=>$('file').click();$('file').onchange=async()=>{const f=$('file').files[0];if(f){$('links').value=await f.text();updateInput();}$('file').value='';};
+$('viewFilter').onchange=render;$('sort').onchange=render;
+$('filter').onclick=()=>{outputShown=true;$('outputPanel').classList.add('active');$('viewFilter').value='good';render();$('outputPanel').scrollIntoView({behavior:'smooth',block:'start'});};
+$('copy').onclick=async()=>{try{await copyText($('output').value);$('copy').textContent='تم النسخ ✓';setTimeout(()=>$('copy').textContent='نسخ جميع الروابط',1800);}catch{notice('حدد محتوى مربع الروابط وانسخه يدوياً.');}};
+$('download').onclick=()=>saveText($('output').value,'valid-links.txt');
+$('mode').onchange=()=>{if($('mode').value!=='direct')$('workerDetails').open=true;};
+$('workerCode').onclick=async()=>{try{await copyText(workerSource());notice('تم نسخ كود Worker مع رمز الحماية.');}catch{notice('تعذر النسخ، استخدم زر تحميل worker.js.');}};
+$('workerDownload').onclick=()=>saveText(workerSource(),'worker.js');$('saveSettings').onclick=saveSettings;
+updateInput();render();
+</script></body></html>
